@@ -1,0 +1,10 @@
+SceneFields
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+Architecture acknowledgement:
+The stereo network architecture follows LiteAnyStereo V2 by Junpeng Jing et al.
+https://arxiv.org/abs/2606.24457
+
+SceneFields implements the stereo filtering, recurrent updates, and deployment
+runtime in this repository. The architecture acknowledgement is separate from
+third-party dependency licenses.

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<!-- SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved. -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+
+<robot name="toy_arm">
+<link name="base"><visual><geometry><box size=".08 .08 .05"/></geometry></visual><collision><geometry><box size=".08 .08 .05"/></geometry></collision></link>
+<link name="link1"><visual><origin xyz="0 0 .05"/><geometry><box size=".025 .025 .1"/></geometry><material name="blue"><color rgba=".1 .4 .8 1"/></material></visual><collision><origin xyz="0 0 .05"/><geometry><box size=".025 .025 .1"/></geometry></collision></link>
+<joint name="joint1" type="revolute"><parent link="base"/><child link="link1"/><origin xyz="0 0 0"/><axis xyz="0 0 1"/><limit lower="-2.5" upper="2.5" effort="10" velocity="2"/></joint>
+<link name="link2"><visual><origin xyz="0 0 .05"/><geometry><box size=".025 .025 .1"/></geometry><material name="blue"><color rgba=".1 .4 .8 1"/></material></visual><collision><origin xyz="0 0 .05"/><geometry><box size=".025 .025 .1"/></geometry></collision></link>
+<joint name="joint2" type="revolute"><parent link="link1"/><child link="link2"/><origin xyz="0 0 0.1"/><axis xyz="0 1 0"/><limit lower="-2.5" upper="2.5" effort="10" velocity="2"/></joint>
+<link name="link3"><visual><origin xyz="0 0 .05"/><geometry><box size=".025 .025 .1"/></geometry><material name="blue"><color rgba=".1 .4 .8 1"/></material></visual><collision><origin xyz="0 0 .05"/><geometry><box size=".025 .025 .1"/></geometry></collision></link>
+<joint name="joint3" type="revolute"><parent link="link2"/><child link="link3"/><origin xyz="0 0 0.1"/><axis xyz="1 0 0"/><limit lower="-2.5" upper="2.5" effort="10" velocity="2"/></joint>
+<link name="link4"><visual><origin xyz="0 0 .05"/><geometry><box size=".025 .025 .1"/></geometry><material name="blue"><color rgba=".1 .4 .8 1"/></material></visual><collision><origin xyz="0 0 .05"/><geometry><box size=".025 .025 .1"/></geometry></collision></link>
+<joint name="joint4" type="revolute"><parent link="link3"/><child link="link4"/><origin xyz="0 0 0.1"/><axis xyz="0 1 0"/><limit lower="-2.5" upper="2.5" effort="10" velocity="2"/></joint>
+<link name="link5"><visual><origin xyz="0 0 .05"/><geometry><box size=".025 .025 .1"/></geometry><material name="blue"><color rgba=".1 .4 .8 1"/></material></visual><collision><origin xyz="0 0 .05"/><geometry><box size=".025 .025 .1"/></geometry></collision></link>
+<joint name="joint5" type="revolute"><parent link="link4"/><child link="link5"/><origin xyz="0 0 0.1"/><axis xyz="1 0 0"/><limit lower="-2.5" upper="2.5" effort="10" velocity="2"/></joint>
+<link name="link6"><visual><origin xyz="0 0 .05"/><geometry><box size=".025 .025 .1"/></geometry><material name="blue"><color rgba=".1 .4 .8 1"/></material></visual><collision><origin xyz="0 0 .05"/><geometry><box size=".025 .025 .1"/></geometry></collision></link>
+<joint name="joint6" type="revolute"><parent link="link5"/><child link="link6"/><origin xyz="0 0 0.1"/><axis xyz="0 0 1"/><limit lower="-2.5" upper="2.5" effort="10" velocity="2"/></joint>
+<link name="tool"/>
+<joint name="tool_joint" type="fixed"><parent link="link6"/><child link="tool"/><origin xyz="0 0 .1"/></joint>
+</robot>

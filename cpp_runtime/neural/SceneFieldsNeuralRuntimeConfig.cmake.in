@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+@PACKAGE_INIT@
+include(CMakeFindDependencyMacro)
+find_dependency(CUDAToolkit)
+if(@SCENEFIELDS_NEURAL_TENSORRT@ AND NOT TARGET TensorRT::nvinfer)
+  find_library(SCENEFIELDS_TENSORRT_LIBRARY nvinfer REQUIRED)
+  find_path(SCENEFIELDS_TENSORRT_INCLUDE_DIR NvInfer.h PATH_SUFFIXES x86_64-linux-gnu REQUIRED)
+  add_library(TensorRT::nvinfer UNKNOWN IMPORTED)
+  set_target_properties(TensorRT::nvinfer PROPERTIES
+    IMPORTED_LOCATION "${SCENEFIELDS_TENSORRT_LIBRARY}"
+    INTERFACE_INCLUDE_DIRECTORIES "${SCENEFIELDS_TENSORRT_INCLUDE_DIR}")
+endif()
+include("${CMAKE_CURRENT_LIST_DIR}/SceneFieldsNeuralRuntimeTargets.cmake")

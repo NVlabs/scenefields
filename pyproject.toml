@@ -1,0 +1,71 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scenefields"
+version = "0.1.0a0"
+description = "Synthetic scene generation, neural perception, and TSDF/ESDF mapping"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["numpy>=1.24", "PyYAML>=6"]
+
+[project.optional-dependencies]
+dev = ["build", "pytest>=7", "ruff"]
+mapper = ["torch>=2.9", "warp-lang>=1.16", "cuda-core[cu13]>=0.7", "cuda-bindings>=13.0.3", "packaging", "trimesh", "Pillow>=13.0.0"]
+neural = ["torch>=2.7", "Pillow>=13.0.0"]
+train = ["torch>=2.7", "Pillow>=13.0.0", "h5py>=3", "scipy>=1.10"]
+robot = ["nvidia-curobo[cu13-torch]", "torch>=2.9", "trimesh", "yourdfpy", "python-fcl"]
+sdg = ["nvidia-curobo[cu13-torch]", "torch>=2.9", "h5py>=3", "scipy>=1.10", "trimesh", "rtree", "yourdfpy", "python-fcl", "scene-synthesizer", "Pillow>=13.0.0"]
+grasp = ["graspgenx[fast-inference]"]
+export = ["torch>=2.7", "onnx>=1.22.0", "onnxscript>=0.3"]
+examples = ["imageio", "tqdm", "viser", "Pillow>=13.0.0"]
+feature-examples = ["imageio", "tqdm", "viser", "timm", "transformers>=5.17.0", "torchvision", "einops"]
+
+[tool.setuptools.packages.find]
+include = ["scenefields*"]
+
+[tool.setuptools.package-data]
+"scenefields.mapper" = ["_src/native/kernels/**/*.cuh", "_src/native/kernels/**/*.h", "_src/native/kernels/**/*.cu"]
+
+[tool.setuptools.exclude-package-data]
+"scenefields.neural" = ["checkpoints/*.pt"]
+
+[project.scripts]
+scenefields = "scenefields.cli:main"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+
+# The GraspGenX stack pins NumPy 1.26.4; lock the supported Python 3.11-3.12
+# development environments without restricting the base package's Python range.
+[tool.uv]
+environments = ["python_version < '3.13'"]
+# Security floor for filelock, which is pulled in by PyTorch and Hugging Face.
+constraint-dependencies = ["filelock>=4.2.1"]
+# Match GraspGenX's supported CUDA 13 packaging: libcudart is supplied by
+# nvidia-cuda-runtime; the old cu13-named package is a retired placeholder.
+exclude-dependencies = ["nvidia-cuda-runtime-cu13"]
+
+# Match the sibling source checkouts used by the native CMake builds.
+[tool.uv.sources]
+nvidia-curobo = { path = "../curobo_dev", editable = true }
+graspgenx = { path = "../grasp_datagen/GraspGenX", editable = true }
+torch = { index = "pytorch-cu130", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

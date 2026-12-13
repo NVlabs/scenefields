@@ -1,0 +1,7 @@
+{
+  "scenefields-model": {
+    "path": "scenefields/neural/checkpoints/scenefields-model.pt",
+    "url": "https://huggingface.co/nvidia/scenefields/resolve/main/scenefields-model.pt",
+    "bytes": 48952564
+  }
+}

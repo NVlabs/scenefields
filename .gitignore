@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+build/
+dist/
+*.egg-info/
+cpp_runtime/mapper/artifacts/
+cpp_runtime/neural/artifacts/
+/data/
+runs/
+exports/
+inference/
+*.cache/
+*.staging/
+
+# Local viewer and lint state
+imgui.ini
+.ruff_cache/
+
+# Model weights are downloaded separately.
+/checkpoints/*.pt
+/scenefields/neural/checkpoints/*.pt
